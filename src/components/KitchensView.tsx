@@ -37,15 +37,15 @@ export const KitchensView: React.FC<KitchensViewProps> = ({
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header Header Banner matching Screen 2 */}
-        <div className="max-w-3xl space-y-4 mb-12">
-          <p className="text-[10px] tracking-[0.3em] uppercase text-amber-200/90 font-medium">
-            КОЛЛЕКЦИЯ КУХОННЫХ АНСАМБЛЕЙ
+        <div className="max-w-3xl space-y-4 mb-12 animate-fade-in-up">
+          <p className="text-[10px] tracking-[0.3em] uppercase text-amber-300 font-semibold">
+            ФАБРИКА «МЕБЕЛЬ МИР» — САНКТ-ПЕТЕРБУРГ
           </p>
           <h1 className="text-4xl lg:text-6xl font-serif tracking-tight text-white">
-            Кухни
+            Кухни на заказ
           </h1>
           <p className="text-stone-300 text-sm md:text-base leading-relaxed font-light">
-            Архитектурные столярные изделия на заказ. Откройте для себя нашу коллекцию минималистичных кухонных пространств, созданных из бескомпромиссных материалов, чтобы подчеркнуть роскошь пространства.
+            Дизайнерские кухонные ансамбли индивидуального производства. Премиальные материалы (шпон ореха, натуральный мрамор, эмаль), европейская фурнитура Blum / Hettich и встроенная подсветка.
           </p>
         </div>
 
@@ -58,10 +58,10 @@ export const KitchensView: React.FC<KitchensViewProps> = ({
                 key={tab.id}
                 id={`filter-tab-${tab.id}`}
                 onClick={() => setActiveFilter(tab.id)}
-                className={`px-5 py-2 text-xs tracking-[0.2em] uppercase font-medium rounded-xs transition-all duration-200 cursor-pointer ${
+                className={`px-5 py-2.5 text-xs tracking-[0.2em] uppercase font-bold rounded-sm transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-stone-100 text-stone-950 shadow-md font-semibold'
-                    : 'text-stone-400 hover:text-stone-200 hover:bg-white/5'
+                    ? 'bg-amber-400 text-stone-950 shadow-md shadow-amber-400/20 font-bold'
+                    : 'text-stone-300 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {tab.label}
@@ -130,22 +130,22 @@ export const KitchensView: React.FC<KitchensViewProps> = ({
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <div>
                       <span className="text-[10px] tracking-widest text-stone-400 uppercase block">Стоимость</span>
-                      <span className="text-sm font-medium text-stone-100">
-                        От ${product.startingPriceUsd.toLocaleString()}
+                      <span className="text-sm font-semibold text-amber-300">
+                        От {((product as any).startingPriceRub || product.startingPriceUsd || 0).toLocaleString('ru-RU')} ₽
                       </span>
                     </div>
 
                     <div className="flex items-center space-x-2">
                       <button
                         onClick={() => onSelectProduct(product)}
-                        className="px-3.5 py-2 text-[11px] font-medium tracking-widest uppercase text-stone-300 hover:text-white border border-white/20 hover:border-white rounded-xs transition-colors cursor-pointer flex items-center space-x-1"
+                        className="px-3.5 py-2 text-[11px] font-bold tracking-widest uppercase text-amber-200 border border-amber-400/30 hover:border-amber-400 hover:bg-amber-400 hover:text-stone-950 rounded-sm transition-all cursor-pointer flex items-center space-x-1"
                       >
                         <span>ПОДРОБНЕЕ</span>
                       </button>
 
                       <button
                         onClick={() => onOpenConsultation({ category: 'Кухня', materialPreferences: product.specifications.materials })}
-                        className="p-2 bg-stone-100 hover:bg-amber-100 text-stone-950 rounded-xs transition-colors cursor-pointer"
+                        className="p-2 btn-gold-shimmer text-stone-950 rounded-sm cursor-pointer shadow-md"
                         title="Запросить расчет кухни"
                       >
                         <ArrowUpRight className="w-4 h-4" />

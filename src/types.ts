@@ -8,7 +8,7 @@ export interface Product {
   subtitle: string;
   category: 'kitchen' | 'wardrobe' | 'cabinet' | 'living';
   materialTag: 'marble' | 'wood' | 'steel';
-  startingPriceUsd: number;
+  startingPriceRub: number;
   image: string;
   gallery: string[];
   description: string;

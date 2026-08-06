@@ -30,15 +30,15 @@ export const CollectionsOverview: React.FC<CollectionsOverviewProps> = ({
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Banner */}
-        <div className="max-w-3xl space-y-4 mb-12">
-          <p className="text-[10px] tracking-[0.3em] uppercase text-amber-200/90 font-medium">
-            АРАНЖИРОВКА ИНТЕРЬЕРА
+        <div className="max-w-3xl space-y-4 mb-12 animate-fade-in-up">
+          <p className="text-[10px] tracking-[0.3em] uppercase text-amber-300 font-semibold">
+            ФАБРИКА ПРЕМИАЛЬНОЙ МЕБЕЛИ В САНКТ-ПЕТЕРБУРГЕ
           </p>
           <h1 className="text-4xl lg:text-6xl font-serif tracking-tight text-white">
-            Каталог коллекций
+            Каталог коллекций «Мебель Мир»
           </h1>
           <p className="text-stone-300 text-sm md:text-base leading-relaxed font-light">
-            Исследуйте полный ассортимент архитектурных столярных изделий AESTHETICA: от монолитных кухонных островов до авторских гардеробных галерей.
+            Исследуйте полный ассортимент встроенной и корпусной мебели Мебель Мир: от кухонных гарнитуров премиум-класса до авторских гардеробных и мебели для гостиных.
           </p>
         </div>
 
@@ -53,10 +53,10 @@ export const CollectionsOverview: React.FC<CollectionsOverviewProps> = ({
             <button
               key={cat.id}
               onClick={() => setActiveCategoryFilter(cat.id)}
-              className={`px-5 py-2 text-xs tracking-[0.2em] uppercase font-medium rounded-xs transition-all duration-200 cursor-pointer ${
+              className={`px-5 py-2.5 text-xs tracking-[0.2em] uppercase font-bold rounded-sm transition-all duration-200 cursor-pointer ${
                 activeCategoryFilter === cat.id
-                  ? 'bg-stone-100 text-stone-950 font-semibold shadow-md'
-                  : 'text-stone-400 hover:text-stone-200 hover:bg-white/5'
+                  ? 'bg-amber-400 text-stone-950 shadow-md shadow-amber-400/20'
+                  : 'text-stone-300 hover:text-white hover:bg-white/5'
               }`}
             >
               {cat.label}
@@ -121,22 +121,23 @@ export const CollectionsOverview: React.FC<CollectionsOverviewProps> = ({
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <div>
                       <span className="text-[10px] tracking-widest text-stone-400 uppercase block">Стоимость</span>
-                      <span className="text-sm font-medium text-stone-100">
-                        От ${product.startingPriceUsd.toLocaleString()}
+                      <span className="text-sm font-semibold text-amber-300">
+                        От {((product as any).startingPriceRub || product.startingPriceUsd || 0).toLocaleString('ru-RU')} ₽
                       </span>
                     </div>
 
                     <div className="flex items-center space-x-2">
                       <button
                         onClick={() => onSelectProduct(product)}
-                        className="px-3.5 py-2 text-[11px] font-medium tracking-widest uppercase text-stone-300 hover:text-white border border-white/20 hover:border-white rounded-xs transition-colors cursor-pointer"
+                        className="px-3.5 py-2 text-[11px] font-bold tracking-widest uppercase text-amber-200 border border-amber-400/30 hover:border-amber-400 hover:bg-amber-400 hover:text-stone-950 rounded-sm transition-all cursor-pointer"
                       >
                         ПОДРОБНЕЕ
                       </button>
 
                       <button
                         onClick={() => onOpenConsultation({ category: product.category, materialPreferences: product.specifications.materials })}
-                        className="p-2 bg-stone-100 hover:bg-amber-100 text-stone-950 rounded-xs transition-colors cursor-pointer"
+                        className="p-2 btn-gold-shimmer text-stone-950 rounded-sm cursor-pointer shadow-md"
+                        title="Рассчитать стоимость"
                       >
                         <ArrowUpRight className="w-4 h-4" />
                       </button>

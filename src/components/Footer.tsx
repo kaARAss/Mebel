@@ -16,46 +16,47 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
           
           {/* Col 1: Brand Info */}
           <div className="md:col-span-5 space-y-4">
-            <span className="text-2xl font-serif tracking-[0.25em] text-white uppercase block">
-              AESTHETICA
+            <span className="text-2xl font-serif tracking-[0.2em] text-white uppercase block font-bold">
+              МЕБЕЛЬ МИР
             </span>
             <p className="text-stone-400 text-xs font-light max-w-sm leading-relaxed">
-              Архитектурная мебель и столярные решения индивидуального производства для эксклюзивных интерьеров.
+              Фабрика премиальной корпусной и встроенной мебели по индивидуальным проектам. Производство и шоурум в Санкт-Петербурге.
             </p>
-            <p className="text-[10px] tracking-widest text-stone-500 uppercase pt-2">
-              МОСКВА — ДУБАЙ — МИЛАН
-            </p>
+            <div className="text-xs text-amber-300/90 font-medium space-y-1 pt-1">
+              <p>📍 г. Санкт-Петербург, ул. Химиков, 28</p>
+              <p>📞 +7 (812) 345-67-89 | 📩 info@mebelmir-spb.ru</p>
+            </div>
           </div>
 
           {/* Col 2: Navigation Links */}
           <div className="md:col-span-3 space-y-3">
-            <span className="text-[10px] tracking-[0.3em] uppercase text-amber-200 font-semibold block mb-2">
+            <span className="text-[10px] tracking-[0.3em] uppercase text-amber-300 font-bold block mb-2">
               НАВИГАЦИЯ
             </span>
-            <ul className="space-y-2 text-xs font-light text-stone-400">
+            <ul className="space-y-2 text-xs font-light text-stone-300">
               <li>
-                <button onClick={() => onNavigate('collections')} className="hover:text-white transition-colors cursor-pointer">
-                  КОЛЛЕКЦИИ
+                <button onClick={() => onNavigate('collections')} className="hover:text-amber-300 transition-colors cursor-pointer">
+                  КОЛЛЕКЦИИ И КАТАЛОГ
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('kitchens')} className="hover:text-white transition-colors cursor-pointer">
-                  КУХНИ
+                <button onClick={() => onNavigate('kitchens')} className="hover:text-amber-300 transition-colors cursor-pointer">
+                  КУХНИ НА ЗАКАЗ
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('wardrobe')} className="hover:text-white transition-colors cursor-pointer">
-                  ГАРДЕРОБНЫЕ НА ЗАКАЗ
+                <button onClick={() => onNavigate('wardrobe')} className="hover:text-amber-300 transition-colors cursor-pointer">
+                  ГАРДЕРОБНЫЕ И ШКАФЫ
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('about')} className="hover:text-white transition-colors cursor-pointer">
-                  О ФИЛОСОФИИ AURELIAN FORM
+                <button onClick={() => onNavigate('about')} className="hover:text-amber-300 transition-colors cursor-pointer">
+                  О ПРОИЗВОДСТВЕ «МЕБЕЛЬ МИР»
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('contacts')} className="hover:text-white transition-colors cursor-pointer">
-                  КОНТАКТЫ И ШОУРУМЫ
+                <button onClick={() => onNavigate('contacts')} className="hover:text-amber-300 transition-colors cursor-pointer">
+                  КОНТАКТЫ И СХЕМА ПРОЕЗДА
                 </button>
               </li>
             </ul>
@@ -63,39 +64,39 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
 
           {/* Col 3: Direct Inquiry */}
           <div className="md:col-span-4 space-y-4">
-            <span className="text-[10px] tracking-[0.3em] uppercase text-amber-200 font-semibold block">
+            <span className="text-[10px] tracking-[0.3em] uppercase text-amber-300 font-bold block">
               ИНДИВИДУАЛЬНЫЙ РАСЧЕТ
             </span>
-            <p className="text-stone-400 text-xs font-light leading-relaxed">
-              Отправьте ваш дизайн-проект или размеры помещения для подготовки смета-расчета.
+            <p className="text-stone-300 text-xs font-light leading-relaxed">
+              Отправьте ваш эскиз или размеры помещения для бесплатных 3D-визуализации и расчета стоимости.
             </p>
             <button
               onClick={onOpenConsultation}
-              className="px-6 py-3 bg-stone-100 hover:bg-amber-100 text-stone-950 text-xs font-medium tracking-widest uppercase transition-colors rounded-xs cursor-pointer shadow-lg"
+              className="btn-gold-shimmer px-6 py-3.5 text-stone-950 text-xs font-bold tracking-widest uppercase rounded-sm cursor-pointer shadow-lg"
             >
-              ОФОРМИТЬ ЗАЯВКУ
+              РАССЧИТАТЬ СТОИМОСТЬ
             </button>
           </div>
 
         </div>
 
-        {/* Bottom Legal & Copyright Bar matching Screenshot reference */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500 font-light space-y-4 sm:space-y-0">
-          <p>© 2026 МЕБЕЛЬ AESTHETICA. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
+        {/* Bottom Legal & Copyright Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-400 font-light space-y-4 sm:space-y-0">
+          <p>© {new Date().getFullYear()} МЕБЕЛЬ МИР. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
 
-          <div className="flex items-center space-x-6 text-stone-400">
-            <a href="#instagram" onClick={(e) => e.preventDefault()} className="hover:text-amber-200 transition-colors">
-              INSTAGRAM
+          <div className="flex items-center space-x-6 text-stone-300">
+            <a href="https://wa.me/79990000000" target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors font-medium">
+              WHATSAPP
             </a>
-            <a href="#pinterest" onClick={(e) => e.preventDefault()} className="hover:text-amber-200 transition-colors">
-              PINTEREST
+            <a href="https://t.me/mebelmir" target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors font-medium">
+              TELEGRAM
             </a>
-            <a href="#linkedin" onClick={(e) => e.preventDefault()} className="hover:text-amber-200 transition-colors">
-              LINKEDIN
+            <a href="https://vk.com/mebelmir" target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors font-medium">
+              ВКОНТАКТЕ
             </a>
             <span>/</span>
-            <a href="#privacy" onClick={(e) => e.preventDefault()} className="hover:text-amber-200 transition-colors">
-              КОНФИДЕНЦИАЛЬНОСТЬ
+            <a href="https://yandex.ru/profile/1110715603" target="_blank" rel="noopener noreferrer" className="hover:text-amber-300 transition-colors font-medium">
+              ЯНДЕКС.КАРТЫ
             </a>
           </div>
         </div>

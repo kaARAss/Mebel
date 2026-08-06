@@ -111,8 +111,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <div className="pt-4 border-t border-white/10 space-y-3">
               <div className="flex items-baseline justify-between">
                 <span className="text-[10px] tracking-widest text-stone-400 uppercase">Ориентировочно от</span>
-                <span className="text-2xl font-serif text-amber-200 font-medium">
-                  ${product.startingPriceUsd.toLocaleString()}
+                <span className="text-2xl font-serif text-amber-300 font-bold">
+                  {((product as any).startingPriceRub || product.startingPriceUsd || 0).toLocaleString('ru-RU')} ₽
                 </span>
               </div>
 
@@ -122,9 +122,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClose();
                     onRequestQuote(product);
                   }}
-                  className="flex-1 py-3.5 bg-stone-100 hover:bg-amber-100 text-stone-950 text-xs font-medium tracking-widest uppercase rounded-xs transition-colors cursor-pointer flex items-center justify-center space-x-1.5"
+                  className="flex-1 btn-gold-shimmer py-3.5 text-stone-950 text-xs font-bold tracking-widest uppercase rounded-sm cursor-pointer flex items-center justify-center space-x-1.5 shadow-lg"
                 >
-                  <span>ЗАПРОСИТЬ РАСЧЕТ</span>
+                  <span>ЗАПРОСИТЬ РАСЧЕТ В «МЕБЕЛЬ МИР»</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
 

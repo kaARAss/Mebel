@@ -35,7 +35,7 @@ async function startServer() {
 
   // Health check endpoint
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', brand: 'AESTHETICA' });
+    res.json({ status: 'ok', brand: 'Мебель Мир' });
   });
 
   // AI Architectural & Interior Consultation Route
@@ -44,22 +44,23 @@ async function startServer() {
       const { category, roomDimensions, materialPreferences, hardware, lighting, userNotes } = req.body;
 
       const ai = getAiClient();
-      const prompt = `You are a world-class principal architect and interior designer at AESTHETICA (Aurelian Form), an elite luxury bespoke furniture house specializing in dark walnut, smoked oak, calacatta marble, and architectural steel.
-      
-User Request Details:
-- Furniture Category: ${category || 'Walk-in Wardrobe / Custom Furniture'}
-- Room Dimensions & Layout: ${roomDimensions || 'Standard master suite'}
-- Preferred Primary Materials: ${materialPreferences || 'Dark Walnut Veneer, Calacatta Marble'}
-- Hardware Finish: ${hardware || 'Brushed Matte Graphite Brass'}
-- Lighting & Ambience: ${lighting || 'Integrated Warm 2700K LED Channels'}
-- Specific Notes / Wishlist: ${userNotes || 'Looking for minimalist luxury with hidden compartments and optimal ergonomics'}
+      const prompt = `You are a principal interior designer at "Мебель Мир", a premier Russian bespoke furniture & carpentry manufacturer based in St. Petersburg (ул. Химиков, 28) and Moscow.
 
-Please provide an architectural proposal in Russian (matching AESTHETICA's voice: refined, authoritative, poetic yet technically precise). Return a JSON object with the following fields:
-1. "architecturalConcept": A short, elegant 2-3 sentence concept description.
-2. "recommendedMaterials": Array of 3-4 specific high-end material recommendations with reasoning.
-3. "layoutHighlights": Array of 3-4 structural and lighting design recommendations.
-4. "estimatedPriceRange": An estimated starting price range in USD (e.g., "$28,000 – $42,000").
-5. "nextSteps": A brief summary of how AESTHETICA's craftsmen will proceed from 3D design to precision installation.`;
+User Request Details:
+- Category: ${category || 'Кухня / Гардеробная'}
+- Dimensions / Room Size: ${roomDimensions || 'Стандартные габариты'}
+- Preferred Materials: ${materialPreferences || 'Шпон ореха / Мрамор / Дуб'}
+- Hardware: ${hardware || 'Австрийская фурнитура Blum Legrabox'}
+- Lighting: ${lighting || 'Скрытая LED подсветка'}
+- Notes: ${userNotes || 'Индивидуальный заказ'}
+
+Please provide a tailored architectural proposal in Russian matching "Мебель Мир"'s brand voice (professional, precise, welcoming). Return a JSON object with:
+1. "architecturalConcept": Concept summary (2-3 sentences).
+2. "recommendedMaterials": Array of 3-4 specific materials.
+3. "layoutHighlights": Array of 3-4 design & ergonomic highlights.
+4. "estimatedPriceRange": Calculated estimate in RUSSIAN RUBLES (₽), e.g. "от 1 850 000 до 2 950 000 ₽" based realistically on the size/materials requested.
+5. "disclaimer": Must be exactly: "*Обратите внимание: стоимость является предварительной AI-оценкой и может отличаться от итоговой сметы после выезда замерщика и создания 3D-проекта."
+6. "nextSteps": Brief next steps for measurement in St. Petersburg / Moscow.`;
 
       const response = await ai.models.generateContent({
         model: 'gemini-3.6-flash',
@@ -76,22 +77,38 @@ Please provide an architectural proposal in Russian (matching AESTHETICA's voice
       } catch (err) {
         parsed = {
           architecturalConcept: responseText,
-          estimatedPriceRange: "$25,000 – $45,000",
+          estimatedPriceRange: "от 1 950 000 до 3 200 000 ₽",
+          disclaimer: "*Обратите внимание: стоимость является предварительной AI-оценкой и может отличаться от итоговой сметы после замера.",
         };
       }
 
       res.json({ success: true, proposal: parsed });
     } catch (error: any) {
       console.error('Error generating architectural consultation:', error);
+
+      // Dynamic fallback estimation based on user inputs
+      const textSeed = `${req.body?.category || ''}${req.body?.roomDimensions || ''}${req.body?.materialPreferences || ''}`;
+      let basePrice = 1400000;
+      if (textSeed.length > 0) {
+        let charSum = 0;
+        for (let i = 0; i < textSeed.length; i++) charSum += textSeed.charCodeAt(i);
+        basePrice += (charSum % 18) * 150000;
+      }
+      if (req.body?.category?.toLowerCase().includes('кухня')) basePrice += 800000;
+      if (req.body?.materialPreferences?.toLowerCase().includes('мрамор')) basePrice += 600000;
+
+      const maxPrice = Math.round(basePrice * 1.45);
+
       res.status(500).json({
         success: false,
         error: error.message || 'Failed to generate architectural consultation.',
         fallbackProposal: {
-          architecturalConcept: "Архитектурная точность и геометрия. Синтез тёмного ореха, полированной графитовой латуни и световых линий.",
-          recommendedMaterials: ["Американский тёмный орех (книжная фанеровка)", "Матовая графитовая латунь", "Встроенные LED профили 2700K"],
-          layoutHighlights: ["Модульная островная консоль с кожей", "Скрытая система выдвижения с доводчиками", "Шовное сопряжение фасадов"],
-          estimatedPriceRange: "$28,000 – $42,000",
-          nextSteps: "Наш главный архитектор свяжется с вами для выезда на замер и подготовки 3D-визуализации."
+          architecturalConcept: `Проект «Мебель Мир» (${req.body?.category || 'Индивидуальная мебель'}): гармония фактур, премиальные доводчики и выверенная эргономика.`,
+          recommendedMaterials: ["Американский тёмный орех", "Кварцевый агломерат / Мрамор", "Анодированный алюминий"],
+          layoutHighlights: ["Скрытые петли с доводчиками Blum", "Теплая светодиодная подсветка 2700K", "Бесшовный монтаж фасадов"],
+          estimatedPriceRange: `от ${basePrice.toLocaleString('ru-RU')} до ${maxPrice.toLocaleString('ru-RU')} ₽`,
+          disclaimer: "*Обратите внимание: стоимость является предварительной AI-оценкой и может отличаться от итоговой сметы после замера и согласования спецификации.",
+          nextSteps: "Инженер «Мебель Мир» свяжется с вами для выезда на бесплатный замер (СПб / Москва)."
         }
       });
     }

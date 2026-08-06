@@ -43,7 +43,7 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
   const [activeZoomImage, setActiveZoomImage] = useState<string | null>(null);
 
   const activeMaterial = MATERIAL_OPTIONS[selectedMaterialIndex];
-  const calculatedPrice = 25000 + activeMaterial.priceModifier;
+  const calculatedPriceRub = 1800000 + (activeMaterial.priceModifier * 80);
 
   const handleRequestQuote = () => {
     onOpenConsultation({
@@ -55,10 +55,10 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
 
   const currentProductItem = {
     id: 'wardrobe-bespoke-main',
-    title: 'Гардеробная AESTHETICA',
+    title: 'Гардеробная «Мебель Мир»',
     subtitle: activeMaterial.name,
     category: 'wardrobe',
-    startingPriceUsd: calculatedPrice,
+    startingPriceRub: calculatedPriceRub,
     image: activeMaterial.image,
     description: 'Архитектурная гардеробная система из натурального шпона с интегрированной LED подсветкой и скрытой латунной фурнитурой.',
   };
@@ -72,21 +72,21 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
           
           {/* Main Visual Image Left */}
           <div className="lg:col-span-7 relative group">
-            <div className="overflow-hidden rounded-sm border border-white/10 shadow-2xl relative bg-stone-900 aspect-[4/3] lg:aspect-[16/11]">
+            <div className="overflow-hidden rounded-md border border-amber-400/20 shadow-2xl relative bg-stone-900 aspect-[4/3] lg:aspect-[16/11]">
               <img
                 src={activeMaterial.image}
-                alt="Гардеробная AESTHETICA"
+                alt="Гардеробная Мебель Мир"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
               
               <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs tracking-widest text-stone-300">
-                <span className="bg-stone-950/80 backdrop-blur-md px-3 py-1.5 border border-white/10 rounded-xs uppercase">
-                  AESTHETICA BESPOKE WARDROBE
+                <span className="bg-stone-950/80 backdrop-blur-md px-3 py-1.5 border border-white/10 rounded-sm uppercase font-semibold text-amber-300">
+                  МЕБЕЛЬ МИР BESPOKE WARDROBE
                 </span>
                 <button
                   onClick={() => setActiveZoomImage(activeMaterial.image)}
-                  className="bg-white/10 hover:bg-white/20 backdrop-blur-md px-3 py-1.5 text-white flex items-center space-x-1.5 rounded-xs transition-colors cursor-pointer"
+                  className="bg-white/10 hover:bg-white/20 backdrop-blur-md px-3 py-1.5 text-white flex items-center space-x-1.5 rounded-sm transition-colors cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Увеличить</span>
@@ -99,32 +99,32 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
           <div className="lg:col-span-5 space-y-6">
             
             {/* Eyebrow & Title */}
-            <div>
-              <p className="text-[10px] tracking-[0.3em] uppercase text-amber-200/90 font-medium mb-2">
-                СТОЛЯРНЫЕ ИЗДЕЛИЯ НА ЗАКАЗ
+            <div className="animate-fade-in-up">
+              <p className="text-[10px] tracking-[0.3em] uppercase text-amber-300 font-semibold mb-2">
+                ФАБРИКА «МЕБЕЛЬ МИР» — САНКТ-ПЕТЕРБУРГ
               </p>
               <h1 className="text-4xl lg:text-5xl font-serif tracking-tight text-white">
-                Гардеробная
+                Гардеробные системы
               </h1>
             </div>
 
             {/* Paragraph */}
             <p className="text-stone-300 text-sm md:text-base leading-relaxed font-light">
-              Архитектурный подход к личному хранению. Разработано с тщательной точностью, предлагая роскошь пространства и бескомпромиссную ясность.
+              Архитектурный подход к личному хранению. Проектируем и изготавливаем под ключ гардеробные комнатные комплексы из элитных пород дерева, с интегрированной подсветкой и итальянскими направляющими.
             </p>
 
             {/* Badges / Interactive Selector Buttons Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               
               {/* Material Pill */}
-              <div className="bg-[#1c1c20] border border-white/10 p-3.5 rounded-sm flex flex-col justify-between hover:border-amber-200/40 transition-colors">
-                <span className="text-[10px] tracking-widest text-stone-400 uppercase font-medium">
+              <div className="bg-[#1c1c20] border border-white/10 p-3.5 rounded-sm flex flex-col justify-between hover:border-amber-400/40 transition-colors">
+                <span className="text-[10px] tracking-widest text-stone-400 uppercase font-bold">
                   МАТЕРИАЛ:
                 </span>
                 <select
                   value={selectedMaterialIndex}
                   onChange={(e) => setSelectedMaterialIndex(Number(e.target.value))}
-                  className="bg-transparent text-xs font-medium text-stone-100 cursor-pointer focus:outline-none mt-1 py-0.5"
+                  className="bg-transparent text-xs font-medium text-amber-200 cursor-pointer focus:outline-none mt-1 py-0.5"
                 >
                   {MATERIAL_OPTIONS.map((mat, idx) => (
                     <option key={mat.id} value={idx} className="bg-stone-900 text-white">
@@ -135,14 +135,14 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
               </div>
 
               {/* Hardware Pill */}
-              <div className="bg-[#1c1c20] border border-white/10 p-3.5 rounded-sm flex flex-col justify-between hover:border-amber-200/40 transition-colors">
-                <span className="text-[10px] tracking-widest text-stone-400 uppercase font-medium">
+              <div className="bg-[#1c1c20] border border-white/10 p-3.5 rounded-sm flex flex-col justify-between hover:border-amber-400/40 transition-colors">
+                <span className="text-[10px] tracking-widest text-stone-400 uppercase font-bold">
                   ФУРНИТУРА:
                 </span>
                 <select
                   value={selectedHardwareIndex}
                   onChange={(e) => setSelectedHardwareIndex(Number(e.target.value))}
-                  className="bg-transparent text-xs font-medium text-stone-100 cursor-pointer focus:outline-none mt-1 py-0.5"
+                  className="bg-transparent text-xs font-medium text-amber-200 cursor-pointer focus:outline-none mt-1 py-0.5"
                 >
                   {HARDWARE_OPTIONS.map((hw, idx) => (
                     <option key={idx} value={idx} className="bg-stone-900 text-white">
@@ -153,14 +153,14 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
               </div>
 
               {/* Lighting Pill */}
-              <div className="bg-[#1c1c20] border border-white/10 p-3.5 rounded-sm flex flex-col justify-between hover:border-amber-200/40 transition-colors">
-                <span className="text-[10px] tracking-widest text-stone-400 uppercase font-medium">
+              <div className="bg-[#1c1c20] border border-white/10 p-3.5 rounded-sm flex flex-col justify-between hover:border-amber-400/40 transition-colors">
+                <span className="text-[10px] tracking-widest text-stone-400 uppercase font-bold">
                   ОСВЕЩЕНИЕ:
                 </span>
                 <select
                   value={selectedLightingIndex}
                   onChange={(e) => setSelectedLightingIndex(Number(e.target.value))}
-                  className="bg-transparent text-xs font-medium text-stone-100 cursor-pointer focus:outline-none mt-1 py-0.5"
+                  className="bg-transparent text-xs font-medium text-amber-200 cursor-pointer focus:outline-none mt-1 py-0.5"
                 >
                   {LIGHTING_OPTIONS.map((lt, idx) => (
                     <option key={idx} value={idx} className="bg-stone-900 text-white">
@@ -171,14 +171,14 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
               </div>
 
               {/* Config Pill */}
-              <div className="bg-[#1c1c20] border border-white/10 p-3.5 rounded-sm flex flex-col justify-between hover:border-amber-200/40 transition-colors">
-                <span className="text-[10px] tracking-widest text-stone-400 uppercase font-medium">
+              <div className="bg-[#1c1c20] border border-white/10 p-3.5 rounded-sm flex flex-col justify-between hover:border-amber-400/40 transition-colors">
+                <span className="text-[10px] tracking-widest text-stone-400 uppercase font-bold">
                   КОНФИГУРАЦИЯ:
                 </span>
                 <select
                   value={selectedConfigIndex}
                   onChange={(e) => setSelectedConfigIndex(Number(e.target.value))}
-                  className="bg-transparent text-xs font-medium text-stone-100 cursor-pointer focus:outline-none mt-1 py-0.5"
+                  className="bg-transparent text-xs font-medium text-amber-200 cursor-pointer focus:outline-none mt-1 py-0.5"
                 >
                   {CONFIG_OPTIONS.map((cfg, idx) => (
                     <option key={idx} value={idx} className="bg-stone-900 text-white">
@@ -196,9 +196,9 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
                 <button
                   id="request-quote-main-btn"
                   onClick={handleRequestQuote}
-                  className="flex-1 py-4 bg-stone-100 hover:bg-amber-100 text-stone-950 text-xs font-medium tracking-[0.2em] uppercase transition-all duration-200 flex items-center justify-center space-x-2 rounded-sm cursor-pointer shadow-xl hover:shadow-2xl"
+                  className="flex-1 btn-gold-shimmer py-4 text-stone-950 text-xs font-bold tracking-[0.2em] uppercase transition-all duration-200 flex items-center justify-center space-x-2 rounded-sm cursor-pointer shadow-xl"
                 >
-                  <span>ЗАПРОСИТЬ РАСЧЕТ</span>
+                  <span>ЗАПРОСИТЬ РАСЧЕТ ГАРДЕРОБНОЙ</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
 
@@ -207,7 +207,7 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
                   onClick={() => onBookmarkItem(currentProductItem)}
                   className={`p-4 border border-white/20 rounded-sm transition-colors cursor-pointer ${
                     isBookmarked
-                      ? 'bg-amber-500/20 text-amber-200 border-amber-500'
+                      ? 'bg-amber-500/20 text-amber-300 border-amber-400'
                       : 'bg-stone-900 hover:bg-stone-800 text-stone-300'
                   }`}
                   title={isBookmarked ? 'В избранном' : 'Добавить в избранное'}
@@ -217,7 +217,7 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
               </div>
 
               <p className="text-stone-400 text-xs font-light text-center lg:text-left">
-                От <span className="text-stone-100 font-medium">${calculatedPrice.toLocaleString()}</span>. Цена зависит от конфигурации и размеров.
+                Ориентировочно от <span className="text-amber-300 font-bold">{calculatedPriceRub.toLocaleString('ru-RU')} ₽</span>. Точный расчет формируется после выезда замерщика.
               </p>
             </div>
 
@@ -229,15 +229,15 @@ export const WardrobesView: React.FC<WardrobesViewProps> = ({
         <div className="mt-24 pt-16 border-t border-white/10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 space-y-4 md:space-y-0">
             <div>
-              <p className="text-[10px] tracking-[0.3em] uppercase text-amber-200/90 font-medium mb-1">
-                AESTHETICA CRAFTSMANSHIP
+              <p className="text-[10px] tracking-[0.3em] uppercase text-amber-300 font-semibold mb-1">
+                КАЧЕСТВО ФАБРИКИ «МЕБЕЛЬ МИР»
               </p>
               <h2 className="text-3xl lg:text-4xl font-serif text-white">
                 Детали и мастерство
               </h2>
             </div>
-            <p className="text-stone-400 text-xs tracking-widest max-w-md uppercase">
-              Каждое сопряжение шпона и ручки фрезеруется вручную на фабрике в Ломбардии.
+            <p className="text-stone-300 text-xs tracking-widest max-w-md uppercase">
+              Каждое сопряжение шпона и ручки фрезеруется с высокой точностью на фабрике в Санкт-Петербурге.
             </p>
           </div>
 

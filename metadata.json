@@ -1,6 +1,6 @@
 {
-  "name": "AESTHETICA — AURELIAN FORM",
-  "description": "Bespoke architectural furniture & luxury interior design showcase with custom wardrobe and kitchen configurators, material inspector, and AI architectural consultation.",
+  "name": "Мебель Мир",
+  "description": "Элитная архитектурная мебель и столярные решения индивидуального производства: кухни, гардеробные и встроенная мебель на заказ в Санкт-Петербурге и Москве.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

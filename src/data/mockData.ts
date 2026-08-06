@@ -4,10 +4,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'ethereal-marble-island',
     title: 'Эфирный Мраморный Остров',
-    subtitle: 'Ethereal Marble Monolith Kitchen',
+    subtitle: 'Коллекция «Мебель Мир» Ethereal Monolith',
     category: 'kitchen',
     materialTag: 'marble',
-    startingPriceUsd: 45000,
+    startingPriceRub: 3850000,
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
     gallery: [
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
@@ -26,10 +26,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'smoked-oak-monolith',
     title: 'Монолит из Дымчатого Дуба',
-    subtitle: 'Smoked Oak Monolith Suite',
+    subtitle: 'Коллекция «Мебель Мир» Smoked Oak Suite',
     category: 'kitchen',
     materialTag: 'wood',
-    startingPriceUsd: 32000,
+    startingPriceRub: 2650000,
     image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85',
     gallery: [
       'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85',
@@ -48,10 +48,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'linear-steel-precision',
     title: 'Линейная Стальная Точность',
-    subtitle: 'Linear Architectural Steel Suite',
+    subtitle: 'Коллекция «Мебель Мир» Architectural Steel',
     category: 'kitchen',
     materialTag: 'steel',
-    startingPriceUsd: 58000,
+    startingPriceRub: 4900000,
     image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85',
     gallery: [
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85',
@@ -69,10 +69,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'calacatta-dark-walnut-suite',
     title: 'Калакатта и Тёмный Орех',
-    subtitle: 'Calacatta & Dark Walnut Executive Suite',
+    subtitle: 'Executive Suite «Мебель Мир»',
     category: 'kitchen',
     materialTag: 'marble',
-    startingPriceUsd: 62000,
+    startingPriceRub: 5400000,
     image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1600&q=85',
     gallery: [
       'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1600&q=85',
@@ -89,11 +89,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'bespoke-walnut-wardrobe',
-    title: 'Гардеробная AESTHETICA Bespoke',
+    title: 'Гардеробная «Мебель Мир» Bespoke',
     subtitle: 'Bespoke Dark Walnut Walk-In Suite',
     category: 'wardrobe',
     materialTag: 'wood',
-    startingPriceUsd: 25000,
+    startingPriceRub: 2150000,
     image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=85',
     gallery: [
       'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=85',
@@ -112,10 +112,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'architectural-living-suite',
     title: 'Архитектурная Гостиная Консоль',
-    subtitle: 'Architectural Media Suite',
+    subtitle: 'Living Console «Мебель Мир»',
     category: 'living',
     materialTag: 'wood',
-    startingPriceUsd: 18000,
+    startingPriceRub: 1450000,
     image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=85',
     gallery: [
       'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=85',
@@ -135,7 +135,7 @@ export const PRODUCTS: Product[] = [
 export const PHILOSOPHY_HOTSPOTS: Hotspot[] = [
   {
     id: 'hotspot-walnut',
-    title: 'American Walnut',
+    title: 'Американский Орех',
     materialType: 'ДЕРЕВО',
     description: 'Селективный американский орех глубокой прокраски с выразительным природным рисунком прожилок и бархатистым шелковисто-матовым покрытием.',
     xPercent: 32,
@@ -143,7 +143,7 @@ export const PHILOSOPHY_HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'hotspot-marble',
-    title: 'Calacatta Marble',
+    title: 'Мрамор Calacatta',
     materialType: 'МРАМОР',
     description: 'Итальянский мрамор ручного отбора с неповторимой структурой серых и золотистых жил. Полированная водоотталкивающая обработка.',
     xPercent: 68,
@@ -151,7 +151,7 @@ export const PHILOSOPHY_HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'hotspot-steel',
-    title: 'Architectural Steel',
+    title: 'Архитектурная Сталь',
     materialType: 'СТАЛЬ',
     description: 'Матовая графитовая латунь и архитектурная сталь прецизионной фрезеровки для петель, фасадов и световых акцентов.',
     xPercent: 52,
@@ -161,21 +161,21 @@ export const PHILOSOPHY_HOTSPOTS: Hotspot[] = [
 
 export const SHOWROOM_LOCATIONS = [
   {
+    city: 'Санкт-Петербург',
+    address: 'ул. Химиков, 28 (Флагманский производство-шоурум «Мебель Мир»)',
+    phone: '+7 (812) 380-28-28',
+    hours: 'Пн-Вс: 09:00 - 20:00 (прием по записи или свободно)',
+  },
+  {
     city: 'Москва',
-    address: 'Кутузовский проспект, 36, стр. 2 (Флагманский шоурум)',
+    address: 'Кутузовский проспект, 36, стр. 2',
     phone: '+7 (495) 820-00-11',
-    hours: 'Пн-Вс: 10:00 - 21:00 (по предварительной записи)',
+    hours: 'Пн-Вс: 10:00 - 21:00',
   },
   {
     city: 'Дубай',
     address: 'DIFC, Gate Precinct Building 4, Level 2',
     phone: '+971 4 580 9900',
     hours: 'Mon-Sat: 10:00 - 20:00',
-  },
-  {
-    city: 'Милан',
-    address: 'Via Montenapoleone, 18, 20121 Milano MI',
-    phone: '+39 02 7600 4433',
-    hours: 'Lun-Sab: 10:00 - 19:00',
   }
 ];
