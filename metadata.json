@@ -1,0 +1,6 @@
+{
+  "name": "AESTHETICA — AURELIAN FORM",
+  "description": "Bespoke architectural furniture & luxury interior design showcase with custom wardrobe and kitchen configurators, material inspector, and AI architectural consultation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
