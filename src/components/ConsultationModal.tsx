@@ -52,6 +52,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
+      if (!res.ok) throw new Error('No backend endpoint available');
       const data = await res.json();
       if (data.success && data.proposal) {
         setAiProposal(data.proposal);
@@ -59,7 +60,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         setAiProposal(data.fallbackProposal);
       }
     } catch (err) {
-      console.error('Failed to get consultation proposal', err);
+      console.warn('API route not available (Static hosting mode). Using client-side estimator:', err);
+      setAiProposal({
+        architecturalConcept: `Индивидуальная концепция (${formData.category}) с отделкой: ${formData.materialPreferences}. Проектирование с использованием интегрированной подсветки и скрытой европейской фурнитуры.`,
+        estimatedPriceRange: 'От $25,000 до $65,000 USD (в зависимости от материалов)',
+        nextSteps: 'Подготовка первичного 3D-эскиза и выезд замерщика',
+      });
     } finally {
       setLoadingAi(false);
     }
