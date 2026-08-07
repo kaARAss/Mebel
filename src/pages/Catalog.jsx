@@ -27,10 +27,10 @@ const generateItems = (category, count, startId, baseImage) => {
     fullDesc: `Подробное описание для товара из категории "${category}". Высококачественные материалы, надежная фурнитура, стильный дизайн, который впишется в любой современный интерьер. Мы используем только проверенные комплектующие и экологически чистые материалы для обеспечения долговечности и комфорта использования каждый день.`,
         images: [
       baseImage,
-      `${import.meta.env.BASE_URL}media/catalog/closet.webp`,
-      `${import.meta.env.BASE_URL}media/catalog/wardrobe.webp`,
-      `${import.meta.env.BASE_URL}media/catalog/kids.webp`,
-      `${import.meta.env.BASE_URL}media/catalog/living.webp`
+      new URL('../assets/catalog/closet.webp', import.meta.url).href,
+      new URL('../assets/catalog/wardrobe.webp', import.meta.url).href,
+      new URL('../assets/catalog/kids.webp', import.meta.url).href,
+      new URL('../assets/catalog/living.webp', import.meta.url).href
     ],
     price: `от ${(100 + i * 20)} 000 ₽`,
     materials: "ЛДСП Egger, Фурнитура Hettich, Алюминиевый профиль, МДФ эмаль"
@@ -38,12 +38,12 @@ const generateItems = (category, count, startId, baseImage) => {
 };
 
 const catalogItems = [
-  ...generateItems("Кухни", 6, 100, `${import.meta.env.BASE_URL}media/catalog/kitchen.webp`),
-  ...generateItems("Шкафы-купе", 6, 200, `${import.meta.env.BASE_URL}media/catalog/closet.webp`),
-  ...generateItems("Прихожие", 6, 300, `${import.meta.env.BASE_URL}media/catalog/hallway.webp`),
-  ...generateItems("Гардеробные", 6, 400, `${import.meta.env.BASE_URL}media/catalog/wardrobe.webp`),
-  ...generateItems("Детские", 6, 500, `${import.meta.env.BASE_URL}media/catalog/kids.webp`),
-  ...generateItems("Гостиные", 6, 600, `${import.meta.env.BASE_URL}media/catalog/living.webp`),
+  ...generateItems("Кухни", 6, 100, new URL('../assets/catalog/kitchen.webp', import.meta.url).href),
+  ...generateItems("Шкафы-купе", 6, 200, new URL('../assets/catalog/closet.webp', import.meta.url).href),
+  ...generateItems("Прихожие", 6, 300, new URL('../assets/catalog/hallway.webp', import.meta.url).href),
+  ...generateItems("Гардеробные", 6, 400, new URL('../assets/catalog/wardrobe.webp', import.meta.url).href),
+  ...generateItems("Детские", 6, 500, new URL('../assets/catalog/kids.webp', import.meta.url).href),
+  ...generateItems("Гостиные", 6, 600, new URL('../assets/catalog/living.webp', import.meta.url).href),
 ];
 
 const ImageCarousel = ({ images }) => {
@@ -137,7 +137,7 @@ const Catalog = () => {
 
   return (
     <div className="pt-32 pb-20 min-h-screen relative">
-      <div className="absolute inset-0 bg-cover bg-center bg-fixed opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: `url(${`${import.meta.env.BASE_URL}media/images/furniture-bg.webp`})` }} />
+      <div className="absolute inset-0 bg-cover bg-center bg-fixed opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: `url(${new URL('../assets/images/furniture-bg.webp', import.meta.url).href})` }} />
       <div className="relative z-10">
       <div className="max-w-7xl mx-auto px-5">
         <TitleHeader title="Наш каталог" />

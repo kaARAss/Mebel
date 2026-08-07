@@ -2,7 +2,7 @@ import { useGLTF } from "@react-three/drei";
 
 export function Computer(props) {
   const { nodes, materials } = useGLTF(
-    `${import.meta.env.BASE_URL}media/models/computer-optimized-transformed.glb`
+    new URL('../../../assets/models/computer-optimized-transformed.glb', import.meta.url).href
   );
 
   return (
@@ -25,6 +25,6 @@ export function Computer(props) {
   );
 }
 
-useGLTF.preload(`${import.meta.env.BASE_URL}media/models/computer-optimized-transformed.glb`);
+useGLTF.preload(new URL('../../../assets/models/computer-optimized-transformed.glb', import.meta.url).href);
 
 export default Computer;
