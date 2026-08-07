@@ -24,7 +24,7 @@ const GlowCard = ({ card, index, children, className }) => {
       <div className="flex-1">
         <div className="flex items-center gap-1 mb-5">
           {Array.from({ length: 5 }, (_, i) => (
-            <img key={i} src={`${import.meta.env.BASE_URL}images/star.png`} alt="star" className="size-5" />
+            <img key={i} src={new URL('../assets/svgs/star.svg', import.meta.url).href} alt="star" className="size-5" />
           ))}
         </div>
         <div className="mb-8">

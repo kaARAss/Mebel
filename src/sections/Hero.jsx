@@ -15,9 +15,9 @@ const Hero = () => {
     <section id="hero" className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
       {/* FULL SCREEN BACKGROUND IMAGE */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={`${import.meta.env.BASE_URL}images/furniture-bg.jpg`} 
-          alt="Мебель Мир Интерьер" 
+          <img 
+            src={new URL('../assets/images/furniture-bg.webp', import.meta.url).href}
+            alt="Мебель Мир Интерьер" 
           className="w-full h-full object-cover filter brightness-[0.6] contrast-125" 
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />

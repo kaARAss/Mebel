@@ -22,7 +22,7 @@ const Button = ({ text, className, id }) => {
         <div className="bg-circle" />
         <p className="text">{text}</p>
         <div className="arrow-wrapper">
-          <img src={`${import.meta.env.BASE_URL}images/arrow-down.svg`} alt="arrow" />
+          <img src={new URL('../assets/images/arrow-down.svg', import.meta.url).href} alt="arrow" />
         </div>
       </div>
     </a>
