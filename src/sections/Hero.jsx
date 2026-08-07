@@ -1,6 +1,5 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 
 const Hero = () => {
@@ -13,18 +12,18 @@ const Hero = () => {
   });
 
   return (
-    <section id="hero" className="relative h-screen w-full flex items-center justify-center overflow-hidden">
+    <section id="hero" className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
       {/* FULL SCREEN BACKGROUND IMAGE */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/images/furniture-bg.jpg" 
+          src="./images/furniture-bg.jpg" 
           alt="Мебель Мир Интерьер" 
           className="w-full h-full object-cover filter brightness-[0.6] contrast-125" 
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-20 pt-20">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-20 py-32">
         {/* CENTERED: Hero Content */}
         <header className="flex flex-col items-center justify-center text-center">
           <div className="flex flex-col gap-6 items-center">
@@ -54,7 +53,6 @@ const Hero = () => {
           </div>
         </header>
       </div>
-      <AnimatedCounter />
     </section>
   );
 };

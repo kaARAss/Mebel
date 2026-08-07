@@ -37,7 +37,7 @@ const Contacts = () => {
 
   return (
     <div className="pt-32 pb-20 min-h-screen relative">
-      <div className="absolute inset-0 bg-[url('/images/furniture-bg.jpg')] bg-cover bg-center bg-fixed opacity-[0.03] pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-[url('./images/furniture-bg.jpg')] bg-cover bg-center bg-fixed opacity-[0.03] pointer-events-none z-0" />
       <div className="relative z-10">
       <div className="max-w-7xl mx-auto px-5">
         <TitleHeader title="Свяжитесь с нами" />
