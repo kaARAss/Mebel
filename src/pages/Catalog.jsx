@@ -27,10 +27,10 @@ const generateItems = (category, count, startId, baseImage) => {
     fullDesc: `Подробное описание для товара из категории "${category}". Высококачественные материалы, надежная фурнитура, стильный дизайн, который впишется в любой современный интерьер. Мы используем только проверенные комплектующие и экологически чистые материалы для обеспечения долговечности и комфорта использования каждый день.`,
         images: [
       baseImage,
-      "https://images.unsplash.com/photo-1595526114101-97b7193d25ce?q=80&w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1558997519-83ea9252edf8?q=80&w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop"
+      `${import.meta.env.BASE_URL}catalog/closet.jpg`,
+      `${import.meta.env.BASE_URL}catalog/wardrobe.jpg`,
+      `${import.meta.env.BASE_URL}catalog/kids.jpg`,
+      `${import.meta.env.BASE_URL}catalog/living.jpg`
     ],
     price: `от ${(100 + i * 20)} 000 ₽`,
     materials: "ЛДСП Egger, Фурнитура Hettich, Алюминиевый профиль, МДФ эмаль"
@@ -38,12 +38,12 @@ const generateItems = (category, count, startId, baseImage) => {
 };
 
 const catalogItems = [
-  ...generateItems("Кухни", 6, 100, "https://images.unsplash.com/photo-1556910103-1c02745a872f?q=80&w=800&auto=format&fit=crop"),
-  ...generateItems("Шкафы-купе", 6, 200, "https://images.unsplash.com/photo-1595526114101-97b7193d25ce?q=80&w=800&auto=format&fit=crop"),
-  ...generateItems("Прихожие", 6, 300, "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?q=80&w=800&auto=format&fit=crop"),
-  ...generateItems("Гардеробные", 6, 400, "https://images.unsplash.com/photo-1558997519-83ea9252edf8?q=80&w=800&auto=format&fit=crop"),
-  ...generateItems("Детские", 6, 500, "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=800&auto=format&fit=crop"),
-  ...generateItems("Гостиные", 6, 600, "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop"),
+  ...generateItems("Кухни", 6, 100, `${import.meta.env.BASE_URL}catalog/kitchen.jpg`),
+  ...generateItems("Шкафы-купе", 6, 200, `${import.meta.env.BASE_URL}catalog/closet.jpg`),
+  ...generateItems("Прихожие", 6, 300, `${import.meta.env.BASE_URL}catalog/hallway.jpg`),
+  ...generateItems("Гардеробные", 6, 400, `${import.meta.env.BASE_URL}catalog/wardrobe.jpg`),
+  ...generateItems("Детские", 6, 500, `${import.meta.env.BASE_URL}catalog/kids.jpg`),
+  ...generateItems("Гостиные", 6, 600, `${import.meta.env.BASE_URL}catalog/living.jpg`),
 ];
 
 const ImageCarousel = ({ images }) => {
@@ -137,7 +137,7 @@ const Catalog = () => {
 
   return (
     <div className="pt-32 pb-20 min-h-screen relative">
-      <div className="absolute inset-0 bg-cover bg-center bg-fixed opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1920&auto=format&fit=crop')" }} />
+      <div className="absolute inset-0 bg-cover bg-center bg-fixed opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/furniture-bg.jpg')` }} />
       <div className="relative z-10">
       <div className="max-w-7xl mx-auto px-5">
         <TitleHeader title="Наш каталог" />

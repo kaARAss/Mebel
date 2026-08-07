@@ -39,7 +39,7 @@ const AppShowcase = () => {
         <div className="showcaselayout">
           <div ref={rydeRef} className="first-project-wrapper">
               <div className="image-wrapper">
-                <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd64bd40?q=80&w=1200&auto=format&fit=crop" alt="Гардеробная Elegance" className="object-cover w-full h-full" />
+                <img src={`${import.meta.env.BASE_URL}images/project1.jpg`} alt="Гардеробная Elegance" className="object-cover w-full h-full" />
               </div>
               <div className="text-content">
                 <h2>
@@ -54,7 +54,7 @@ const AppShowcase = () => {
             <div className="project" ref={libraryRef}>
                 <div className="image-wrapper bg-[#FFEFDB]">
                   <img
-                    src="https://images.unsplash.com/photo-1600566753086-00f18efc2291?q=80&w=1200&auto=format&fit=crop"
+                    src={`${import.meta.env.BASE_URL}images/project2.jpg`}
                     alt="Гостиная Monolith"
                     className="object-cover w-full h-full"
                   />
@@ -63,7 +63,7 @@ const AppShowcase = () => {
             </div>
             <div className="project" ref={ycDirectoryRef}>
                 <div className="image-wrapper bg-[#FFE7EB]">
-                  <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=1200&auto=format&fit=crop" alt="Кабинет Executive" className="object-cover w-full h-full" />
+                  <img src={`${import.meta.env.BASE_URL}images/project3.jpg`} alt="Кабинет Executive" className="object-cover w-full h-full" />
                 </div>
                 <h2>Солидный рабочий кабинет «Executive»</h2>
             </div>
