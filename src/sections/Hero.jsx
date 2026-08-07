@@ -23,10 +23,10 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-20 py-32">
+      <div className="relative z-10 w-full max-w-7xl mx-auto  px-6 lg:px-20 py-32">
         {/* CENTERED: Hero Content */}
-        <header className="flex flex-col items-center justify-center text-center">
-          <div className="flex flex-col gap-6 items-center">
+        <header className="flex flex-col items-start justify-center text-left">
+          <div className="flex flex-col gap-6 items-start">
             <div className="hero-text">
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-white tracking-wide">
                 Премиальная мебель
@@ -53,7 +53,6 @@ const Hero = () => {
           </div>
         </header>
       </div>
-    </section>
   );
 };
 export default Hero;
