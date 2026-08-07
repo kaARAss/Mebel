@@ -17,7 +17,7 @@ const Hero = () => {
       {/* FULL SCREEN BACKGROUND IMAGE */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/img/img_666ea62c.jpg" 
+          src="/images/furniture-bg.jpg" 
           alt="Мебель Мир Интерьер" 
           className="w-full h-full object-cover filter brightness-[0.6] contrast-125" 
         />
