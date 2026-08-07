@@ -63,11 +63,11 @@ const abilities = [
   },
 ];
 const techStackImgs = [
-  { name: "Шпон Ореха", imgPath: "images/project1.jpg" },
-  { name: "Мрамор Calacatta", imgPath: "images/project2.jpg" },
-  { name: "МДФ Эмаль", imgPath: "images/project3.jpg" },
-  { name: "Закаленное стекло", imgPath: "images/exp1.png" },
-  { name: "Латунь", imgPath: "images/exp2.png" },
+  { name: "Шпон Ореха", imgPath: "https://images.unsplash.com/photo-1600607688969-a5bfcd64bd40?q=80&w=600&auto=format&fit=crop" },
+  { name: "Мрамор Calacatta", imgPath: "https://images.unsplash.com/photo-1600566753086-00f18efc2291?q=80&w=600&auto=format&fit=crop" },
+  { name: "МДФ Эмаль", imgPath: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=600&auto=format&fit=crop" },
+  { name: "Закаленное стекло", imgPath: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=400&auto=format&fit=crop" },
+  { name: "Латунь", imgPath: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?q=80&w=400&auto=format&fit=crop" },
 ];
 const techStackIcons = [
   { name: "React Developer", modelPath: "models/react_logo-transformed.glb", scale: 1, rotation: [0, 0, 0] },
@@ -79,7 +79,7 @@ const techStackIcons = [
 const expCards = [
   {
     review: "Заказали гардеробную в загородный дом. Качество материалов и точность сборки превзошли все ожидания.",
-    imgPath: "images/exp1.png",
+    imgPath: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=400&auto=format&fit=crop",
     logoPath: "images/logo1.png",
     title: "Проект «Elegance»",
     date: "Январь 2024",
@@ -91,7 +91,7 @@ const expCards = [
   },
   {
     review: "Отличный сервис на всех этапах: от первого проекта до финальной уборки после монтажа.",
-    imgPath: "images/exp2.png",
+    imgPath: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?q=80&w=400&auto=format&fit=crop",
     logoPath: "images/logo2.png",
     title: "Проект «Monolith»",
     date: "Март 2024",
@@ -103,7 +103,7 @@ const expCards = [
   },
   {
     review: "Мебель Мир — это уровень, который сложно найти даже в Европе. Сделали роскошный кабинет.",
-    imgPath: "images/exp3.png",
+    imgPath: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=400&auto=format&fit=crop",
     logoPath: "images/logo3.png",
     title: "Проект «Executive»",
     date: "Май 2024",
@@ -124,19 +124,19 @@ const testimonials = [
     name: "Елена С.",
     mentions: "@elena_s",
     review: "Заказали гардеробную в загородный дом. Качество материалов и точность сборки превзошли все ожидания. Идеально вписалась в сложную геометрию комнаты.",
-    imgPath: "images/client1.png",
+    imgPath: "https://i.pravatar.cc/150?img=11",
   },
   {
     name: "Александр В.",
     mentions: "@alex_v",
     review: "Мебель Мир — это уровень, который сложно найти даже в Европе. Сделали роскошный кабинет из ореха. Все гости восхищаются. Спасибо команде!",
-    imgPath: "images/client3.png",
+    imgPath: "https://i.pravatar.cc/150?img=13",
   },
   {
     name: "Мария и Иван",
     mentions: "@maria_ivan",
     review: "Отличный сервис на всех этапах: от первого 3D проекта до финальной уборки после монтажа. Очень довольны нашей новой мебелью в гостиной.",
-    imgPath: "images/client2.png",
+    imgPath: "https://i.pravatar.cc/150?img=12",
   },
 ];
 const socialImgs = [
