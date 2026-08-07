@@ -39,7 +39,7 @@ const AppShowcase = () => {
         <div className="showcaselayout">
           <div ref={rydeRef} className="first-project-wrapper">
               <div className="image-wrapper">
-                <img src={new URL('../assets/images/project1.webp', import.meta.url).href} alt="Гардеробная Elegance" className="object-cover w-full h-full" />
+                <img src={`${import.meta.env.BASE_URL}media/images/project1.webp`} alt="Гардеробная Elegance" className="object-cover w-full h-full" />
               </div>
               <div className="text-content">
                 <h2>
@@ -54,7 +54,7 @@ const AppShowcase = () => {
             <div className="project" ref={libraryRef}>
                 <div className="image-wrapper bg-[#FFEFDB]">
                   <img
-                    src={new URL('../assets/images/project2.webp', import.meta.url).href}
+                    src={`${import.meta.env.BASE_URL}media/images/project2.webp`}
                     alt="Гостиная Monolith"
                     className="object-cover w-full h-full"
                   />
@@ -63,7 +63,7 @@ const AppShowcase = () => {
             </div>
             <div className="project" ref={ycDirectoryRef}>
                 <div className="image-wrapper bg-[#FFE7EB]">
-                  <img src={new URL('../assets/images/project3.webp', import.meta.url).href} alt="Кабинет Executive" className="object-cover w-full h-full" />
+                  <img src={`${import.meta.env.BASE_URL}media/images/project3.webp`} alt="Кабинет Executive" className="object-cover w-full h-full" />
                 </div>
                 <h2>Солидный рабочий кабинет «Executive»</h2>
             </div>

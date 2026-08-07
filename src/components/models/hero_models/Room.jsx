@@ -10,9 +10,9 @@ import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 
 export function Room(props) {
-  const { nodes, materials } = useGLTF(new URL('../../../assets/models/optimized-room.glb', import.meta.url).href);
+  const { nodes, materials } = useGLTF(`${import.meta.env.BASE_URL}media/models/optimized-room.glb`);
   const screensRef = useRef();
-  const matcapTexture = useTexture(new URL('../../../assets/images/textures/mat1.webp', import.meta.url).href);
+  const matcapTexture = useTexture(`${import.meta.env.BASE_URL}media/images/textures/mat1.webp`);
 
   const curtainMaterial = new THREE.MeshPhongMaterial({
     color: "#d90429",
@@ -174,4 +174,4 @@ export function Room(props) {
   );
 }
 
-useGLTF.preload(new URL('../../../assets/models/optimized-room.glb', import.meta.url).href);
+useGLTF.preload(`${import.meta.env.BASE_URL}media/models/optimized-room.glb`);

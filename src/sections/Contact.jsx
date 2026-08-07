@@ -100,7 +100,7 @@ const Contact = () => {
                       {loading ? "Sending..." : "Send Message"}
                     </p>
                     <div className="arrow-wrapper">
-                      <img src={new URL('../assets/images/arrow-down.svg', import.meta.url).href} alt="arrow" />
+                      <img src={`${import.meta.env.BASE_URL}media/images/arrow-down.svg`} alt="arrow" />
                     </div>
                   </div>
                 </button>
