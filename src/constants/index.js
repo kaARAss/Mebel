@@ -63,11 +63,11 @@ const abilities = [
   },
 ];
 const techStackImgs = [
-  { name: "Шпон Ореха", imgPath: "https://images.unsplash.com/photo-1546484396-fb3f6af5c366?auto=format&fit=crop&q=80&w=800" },
-  { name: "Мрамор Calacatta", imgPath: "https://images.unsplash.com/photo-1589828135898-96791b8d6d6a?auto=format&fit=crop&q=80&w=800" },
-  { name: "МДФ Эмаль", imgPath: "https://images.unsplash.com/photo-1618220179428-22790b46a0eb?auto=format&fit=crop&q=80&w=800" },
-  { name: "Закаленное стекло", imgPath: "https://images.unsplash.com/photo-1543169728-6a3f1247076a?auto=format&fit=crop&q=80&w=800" },
-  { name: "Латунь", imgPath: "https://images.unsplash.com/photo-1596734493361-b4fce23ba6eb?auto=format&fit=crop&q=80&w=800" },
+  { name: "Шпон Ореха", imgPath: "/images/project1.png" },
+  { name: "Мрамор Calacatta", imgPath: "/images/project2.png" },
+  { name: "МДФ Эмаль", imgPath: "/images/project3.png" },
+  { name: "Закаленное стекло", imgPath: "/images/exp1.png" },
+  { name: "Латунь", imgPath: "/images/exp2.png" },
 ];
 const techStackIcons = [
   { name: "React Developer", modelPath: "/models/react_logo-transformed.glb", scale: 1, rotation: [0, 0, 0] },
