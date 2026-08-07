@@ -16,7 +16,7 @@ const Hero = () => {
       {/* FULL SCREEN BACKGROUND IMAGE */}
       <div className="absolute inset-0 z-0">
           <img 
-            src={new URL('../assets/images/furniture-bg.webp', import.meta.url).href}
+            src={"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80"}
             alt="Мебель Мир Интерьер" 
           className="w-full h-full object-cover filter brightness-[0.6] contrast-125" 
         />

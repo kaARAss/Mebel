@@ -39,7 +39,7 @@ const AppShowcase = () => {
         <div className="showcaselayout">
           <div ref={rydeRef} className="first-project-wrapper">
               <div className="image-wrapper">
-                <img src={new URL('../assets/images/project1.webp', import.meta.url).href} alt="Гардеробная Elegance" className="object-cover w-full h-full" />
+                <img src={"https://images.unsplash.com/photo-1558211583-d26f610c1eb1?auto=format&fit=crop&w=1000&q=80"} alt="Гардеробная Elegance" className="object-cover w-full h-full" />
               </div>
               <div className="text-content">
                 <h2>
@@ -54,7 +54,7 @@ const AppShowcase = () => {
             <div className="project" ref={libraryRef}>
                 <div className="image-wrapper bg-[#FFEFDB]">
                   <img
-                    src={new URL('../assets/images/project2.webp', import.meta.url).href}
+                    src={"https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"}
                     alt="Гостиная Monolith"
                     className="object-cover w-full h-full"
                   />
@@ -63,7 +63,7 @@ const AppShowcase = () => {
             </div>
             <div className="project" ref={ycDirectoryRef}>
                 <div className="image-wrapper bg-[#FFE7EB]">
-                  <img src={new URL('../assets/images/project3.webp', import.meta.url).href} alt="Кабинет Executive" className="object-cover w-full h-full" />
+                  <img src={"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"} alt="Кабинет Executive" className="object-cover w-full h-full" />
                 </div>
                 <h2>Солидный рабочий кабинет «Executive»</h2>
             </div>

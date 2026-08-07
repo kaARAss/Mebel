@@ -12,7 +12,7 @@ import * as THREE from "three";
 export function Room(props) {
   const { nodes, materials } = useGLTF(new URL('../../../assets/models/optimized-room.glb', import.meta.url).href);
   const screensRef = useRef();
-  const matcapTexture = useTexture(new URL('../../../assets/images/textures/mat1.webp', import.meta.url).href);
+  const matcapTexture = useTexture("https://images.unsplash.com/photo-1600607688969-a5bfcd64bd28?auto=format&fit=crop&w=500&q=80");
 
   const curtainMaterial = new THREE.MeshPhongMaterial({
     color: "#d90429",

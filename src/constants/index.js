@@ -63,11 +63,11 @@ const abilities = [
   },
 ];
 const techStackImgs = [
-  { name: "Шпон Ореха", imgPath: new URL('../assets/images/project1.webp', import.meta.url).href },
-  { name: "Мрамор Calacatta", imgPath: new URL('../assets/images/project2.webp', import.meta.url).href },
-  { name: "МДФ Эмаль", imgPath: new URL('../assets/images/project3.webp', import.meta.url).href },
-  { name: "Закаленное стекло", imgPath: new URL('../assets/images/exp1.webp', import.meta.url).href },
-  { name: "Латунь", imgPath: new URL('../assets/images/exp2.webp', import.meta.url).href },
+  { name: "Шпон Ореха", imgPath: "https://images.unsplash.com/photo-1558211583-d26f610c1eb1?auto=format&fit=crop&w=1000&q=80" },
+  { name: "Мрамор Calacatta", imgPath: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80" },
+  { name: "МДФ Эмаль", imgPath: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" },
+  { name: "Закаленное стекло", imgPath: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80" },
+  { name: "Латунь", imgPath: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80" },
 ];
 const techStackIcons = [
   { name: "React Developer", modelPath: new URL('../assets/models/react_logo-transformed.glb', import.meta.url).href, scale: 1, rotation: [0, 0, 0] },
@@ -79,7 +79,7 @@ const techStackIcons = [
 const expCards = [
   {
     review: "Заказали гардеробную в загородный дом. Качество материалов и точность сборки превзошли все ожидания.",
-    imgPath: new URL('../assets/images/exp1.webp', import.meta.url).href,
+    imgPath: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80",
     logoPath: new URL('../assets/svgs/logo1.svg', import.meta.url).href,
     title: "Проект «Elegance»",
     date: "Январь 2024",
@@ -91,7 +91,7 @@ const expCards = [
   },
   {
     review: "Отличный сервис на всех этапах: от первого проекта до финальной уборки после монтажа.",
-    imgPath: new URL('../assets/images/exp2.webp', import.meta.url).href,
+    imgPath: "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80",
     logoPath: new URL('../assets/svgs/logo2.svg', import.meta.url).href,
     title: "Проект «Monolith»",
     date: "Март 2024",
@@ -103,7 +103,7 @@ const expCards = [
   },
   {
     review: "Мебель Мир — это уровень, который сложно найти даже в Европе. Сделали роскошный кабинет.",
-    imgPath: new URL('../assets/images/exp3.webp', import.meta.url).href,
+    imgPath: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80",
     logoPath: new URL('../assets/svgs/logo3.svg', import.meta.url).href,
     title: "Проект «Executive»",
     date: "Май 2024",
@@ -124,19 +124,19 @@ const testimonials = [
     name: "Елена С.",
     mentions: "@elena_s",
     review: "Заказали гардеробную в загородный дом. Качество материалов и точность сборки превзошли все ожидания. Идеально вписалась в сложную геометрию комнаты.",
-    imgPath: new URL('../assets/images/client1.webp', import.meta.url).href,
+    imgPath: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80",
   },
   {
     name: "Александр В.",
     mentions: "@alex_v",
     review: "Мебель Мир — это уровень, который сложно найти даже в Европе. Сделали роскошный кабинет из ореха. Все гости восхищаются. Спасибо команде!",
-    imgPath: new URL('../assets/images/client3.webp', import.meta.url).href,
+    imgPath: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
   },
   {
     name: "Мария и Иван",
     mentions: "@maria_ivan",
     review: "Отличный сервис на всех этапах: от первого 3D проекта до финальной уборки после монтажа. Очень довольны нашей новой мебелью в гостиной.",
-    imgPath: new URL('../assets/images/client2.webp', import.meta.url).href,
+    imgPath: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
   },
 ];
 const socialImgs = [

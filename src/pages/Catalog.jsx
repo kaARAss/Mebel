@@ -27,10 +27,10 @@ const generateItems = (category, count, startId, baseImage) => {
     fullDesc: `Подробное описание для товара из категории "${category}". Высококачественные материалы, надежная фурнитура, стильный дизайн, который впишется в любой современный интерьер. Мы используем только проверенные комплектующие и экологически чистые материалы для обеспечения долговечности и комфорта использования каждый день.`,
         images: [
       baseImage,
-      new URL('../assets/catalog/closet.webp', import.meta.url).href,
-      new URL('../assets/catalog/wardrobe.webp', import.meta.url).href,
-      new URL('../assets/catalog/kids.webp', import.meta.url).href,
-      new URL('../assets/catalog/living.webp', import.meta.url).href
+      "https://images.unsplash.com/photo-1558211583-d26f610c1eb1?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1595526114101-1b0726ce9539?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=800&q=80"
     ],
     price: `от ${(100 + i * 20)} 000 ₽`,
     materials: "ЛДСП Egger, Фурнитура Hettich, Алюминиевый профиль, МДФ эмаль"
@@ -38,12 +38,12 @@ const generateItems = (category, count, startId, baseImage) => {
 };
 
 const catalogItems = [
-  ...generateItems("Кухни", 6, 100, new URL('../assets/catalog/kitchen.webp', import.meta.url).href),
-  ...generateItems("Шкафы-купе", 6, 200, new URL('../assets/catalog/closet.webp', import.meta.url).href),
-  ...generateItems("Прихожие", 6, 300, new URL('../assets/catalog/hallway.webp', import.meta.url).href),
-  ...generateItems("Гардеробные", 6, 400, new URL('../assets/catalog/wardrobe.webp', import.meta.url).href),
-  ...generateItems("Детские", 6, 500, new URL('../assets/catalog/kids.webp', import.meta.url).href),
-  ...generateItems("Гостиные", 6, 600, new URL('../assets/catalog/living.webp', import.meta.url).href),
+  ...generateItems("Кухни", 6, 100, "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80"),
+  ...generateItems("Шкафы-купе", 6, 200, "https://images.unsplash.com/photo-1558211583-d26f610c1eb1?auto=format&fit=crop&w=800&q=80"),
+  ...generateItems("Прихожие", 6, 300, "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"),
+  ...generateItems("Гардеробные", 6, 400, "https://images.unsplash.com/photo-1595526114101-1b0726ce9539?auto=format&fit=crop&w=800&q=80"),
+  ...generateItems("Детские", 6, 500, "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"),
+  ...generateItems("Гостиные", 6, 600, "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=800&q=80"),
 ];
 
 const ImageCarousel = ({ images }) => {
@@ -137,7 +137,7 @@ const Catalog = () => {
 
   return (
     <div className="pt-32 pb-20 min-h-screen relative">
-      <div className="absolute inset-0 bg-cover bg-center bg-fixed opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: `url(${new URL('../assets/images/furniture-bg.webp', import.meta.url).href})` }} />
+      <div className="absolute inset-0 bg-cover bg-center bg-fixed opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: `url(${"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80"})` }} />
       <div className="relative z-10">
       <div className="max-w-7xl mx-auto px-5">
         <TitleHeader title="Наш каталог" />
