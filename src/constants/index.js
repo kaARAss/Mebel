@@ -63,9 +63,9 @@ const abilities = [
   },
 ];
 const techStackImgs = [
-  { name: "Шпон Ореха", imgPath: "/images/project1.png" },
-  { name: "Мрамор Calacatta", imgPath: "/images/project2.png" },
-  { name: "МДФ Эмаль", imgPath: "/images/project3.png" },
+  { name: "Шпон Ореха", imgPath: "/images/project1.jpg" },
+  { name: "Мрамор Calacatta", imgPath: "/images/project2.jpg" },
+  { name: "МДФ Эмаль", imgPath: "/images/project3.jpg" },
   { name: "Закаленное стекло", imgPath: "/images/exp1.png" },
   { name: "Латунь", imgPath: "/images/exp2.png" },
 ];

@@ -39,7 +39,7 @@ const AppShowcase = () => {
         <div className="showcaselayout">
           <div ref={rydeRef} className="first-project-wrapper">
               <div className="image-wrapper">
-                <img src="/images/project1.png" alt="Гардеробная Elegance" className="object-cover w-full h-full" />
+                <img src="/images/project1.jpg" alt="Гардеробная Elegance" className="object-cover w-full h-full" />
               </div>
               <div className="text-content">
                 <h2>
@@ -54,7 +54,7 @@ const AppShowcase = () => {
             <div className="project" ref={libraryRef}>
                 <div className="image-wrapper bg-[#FFEFDB]">
                   <img
-                    src="/images/project2.png"
+                    src="/images/project2.jpg"
                     alt="Гостиная Monolith"
                     className="object-cover w-full h-full"
                   />
@@ -63,7 +63,7 @@ const AppShowcase = () => {
             </div>
             <div className="project" ref={ycDirectoryRef}>
                 <div className="image-wrapper bg-[#FFE7EB]">
-                  <img src="/images/project3.png" alt="Кабинет Executive" className="object-cover w-full h-full" />
+                  <img src="/images/project3.jpg" alt="Кабинет Executive" className="object-cover w-full h-full" />
                 </div>
                 <h2>Солидный рабочий кабинет «Executive»</h2>
             </div>
